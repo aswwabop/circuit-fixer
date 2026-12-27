@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Circuit Reader</title>
+<title>CircuitFixer</title>
 <style>
 :root{--bg:#f4f7fb;--panel:#fff;--ink:#172033;--muted:#5d6a7d;--line:#dbe3ee;--accent:#2457d6;--accent-soft:#eaf0ff;--good:#087443;--good-bg:#e9f8f0;--warn:#9a5a00;--warn-bg:#fff5df;--danger:#b3261e;--danger-bg:#fff0ef;--shadow:0 8px 24px rgba(28,48,80,.08)}
 *{box-sizing:border-box}
@@ -15,7 +15,7 @@ main{max-width:1180px;margin:24px auto;padding:0 20px 44px}
 .notice{display:flex;gap:12px;align-items:flex-start;background:#fff8e8;border:1px solid #f2d48e;border-radius:12px;padding:13px 15px;margin-bottom:20px;color:#694300}
 .notice strong{color:#4e3200}
 .controls{display:flex;gap:14px;align-items:end;flex-wrap:wrap;margin-bottom:20px}
-.field{display:grid;gap:5px;min-width:220px;flex:1}
+.field{display:grid;gap:5px;min-width:0;flex:1}
 label{font-weight:700;font-size:.88rem}
 input,select,button{font:inherit}
 input,select{width:100%;border:1px solid #bfcada;border-radius:8px;padding:10px 11px;background:#fff;color:var(--ink)}
@@ -62,7 +62,7 @@ li+li{margin-top:7px}
 .confidence{white-space:nowrap;color:var(--muted);font-size:.83rem}
 .small{font-size:.84rem}
 .hidden{display:none!important}
-.corr-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.85fr);gap:20px}
+.corr-grid{display:grid;grid-template-columns:1fr;gap:20px}.corr-grid>*{min-width:0}
 .corr-row{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:14px}
 .corr-row .field{min-width:180px}
 button.secondary{background:#eaf0ff;color:#1744b4}
@@ -83,8 +83,8 @@ pre.netlist{background:#14233d;color:#e6eefc;border-radius:10px;padding:14px;ove
 .split-endpoints{display:grid;gap:7px;margin:10px 0}
 .split-endpoints label{font-weight:400;display:flex;gap:8px;align-items:center}
 .split-endpoints input{width:auto}
-.add-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:10px;align-items:end}
-@media(max-width:850px){.corr-grid{grid-template-columns:1fr}.add-grid{grid-template-columns:1fr 1fr}}
+.add-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;align-items:end}
+@media(max-width:1000px){.corr-grid{grid-template-columns:1fr}}
 
 @media(max-width:850px){.grid,.upload-layout{grid-template-columns:1fr}.api-grid{grid-template-columns:1fr}}
 @media(max-width:560px){main{padding:0 12px 30px}.card{padding:15px}.sample-head{display:block}th,td{padding:8px 5px;font-size:.88rem}.schematic-wrap svg{min-width:540px}}
@@ -92,7 +92,7 @@ pre.netlist{background:#14233d;color:#e6eefc;border-radius:10px;padding:14px;ove
 </head>
 <body>
 <header>
-  <h1>Circuit Reader</h1>
+  <h1>CircuitFixer</h1>
   <p>A focused learning assistant for EE students practicing how to read schematics.</p>
 </header>
 <main>
